@@ -13,7 +13,7 @@
 	"license-name": "GPL-2.0-only",
 	"type": "betafeatures",
 	"requires": {
-		"MediaWiki": ">= 1.46"
+		"MediaWiki": ">= 1.47.0"
 	},
 	"AutoloadNamespaces": {
 		"RelatedArticles\\": "includes/"
@@ -32,9 +32,6 @@
 			"class": "RelatedArticles\\Hooks",
 			"services": [
 				"ConfigFactory"
-			],
-			"optional_services": [
-				"DisambiguatorLookup"
 			]
 		}
 	},
@@ -99,19 +96,20 @@
 		}
 	},
 	"QUnitTestModule": {
-		"localBasePath": "",
-		"remoteExtPath": "RelatedArticles",
+		"localBasePath": "tests/qunit/",
+		"remoteExtPath": "RelatedArticles/tests/qunit/",
 		"packageFiles": [
-			"tests/qunit/index.js",
-			"resources/ext.relatedArticles.readMore/RelatedPagesGateway.js",
-			"tests/qunit/RelatedPagesGateway.test.js"
+			"RelatedPagesGateway.test.js"
+		],
+		"dependencies": [
+			"ext.relatedArticles.readMore"
 		]
 	},
 	"callback": "RelatedArticles\\Hooks::onRegistration",
 	"config": {
 		"RelatedArticlesUseCirrusSearchApiUrl": {
 			"description": "During development use a different API for sourcing related articles.",
-			"value": "/w/api.php"
+			"value": null
 		},
 		"RelatedArticlesCardLimit": {
 			"description": "Maximum number of articles that should be shown in RelatedArticles widget. This limit is derived from limits in TextExtracts and PageImages extensions. Number should be between 1 and 20.",
